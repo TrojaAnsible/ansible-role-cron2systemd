@@ -9,7 +9,7 @@
 - name: Deploy systemd service units
   ansible.builtin.template:
     src: cron2systemd.service.j2
-    dest: "/etc/systemd/system/{{ job.name }}.service"
+    dest: "/etc/systemd/system/{{ cron2systemd_prefix }}{{ job.name }}.service"
     owner: root
     group: root
     mode: "0644"
@@ -25,7 +25,7 @@
 - name: Deploy systemd timer units
   ansible.builtin.template:
     src: cron2systemd.timer.j2
-    dest: "/etc/systemd/system/{{ job.name }}.timer"
+    dest: "/etc/systemd/system/{{ cron2systemd_prefix }}{{ job.name }}.timer"
     owner: root
     group: root
     mode: "0644"
@@ -40,7 +40,7 @@
 
 - name: Enable and start timers
   ansible.builtin.systemd:
-    name: "{{ job.name }}.timer"
+    name: "{{ cron2systemd_prefix }}{{ job.name }}.timer"
     enabled: true
     state: started
     daemon_reload: false
@@ -55,7 +55,7 @@
 
 - name: Stop and disable removed timers
   ansible.builtin.systemd:
-    name: "{{ job.name }}.timer"
+    name: "{{ cron2systemd_prefix }}{{ job.name }}.timer"
     enabled: false
     state: stopped
   loop: "{{ cron2systemd_jobs | selectattr('state', 'defined') | selectattr('state', 'equalto', 'absent') | list }}"
@@ -67,7 +67,7 @@
 
 - name: Remove systemd service units
   ansible.builtin.file:
-    path: "/etc/systemd/system/{{ job.name }}.service"
+    path: "/etc/systemd/system/{{ cron2systemd_prefix }}{{ job.name }}.service"
     state: absent
   loop: "{{ cron2systemd_jobs | selectattr('state', 'defined') | selectattr('state', 'equalto', 'absent') | list }}"
   loop_control:
@@ -78,7 +78,7 @@
 
 - name: Remove systemd timer units
   ansible.builtin.file:
-    path: "/etc/systemd/system/{{ job.name }}.timer"
+    path: "/etc/systemd/system/{{ cron2systemd_prefix }}{{ job.name }}.timer"
     state: absent
   loop: "{{ cron2systemd_jobs | selectattr('state', 'defined') | selectattr('state', 'equalto', 'absent') | list }}"
   loop_control:

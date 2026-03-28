@@ -2,5 +2,8 @@
 # Default log directory - must exist on target host
 cron2systemd_log_dir: /opt/log
 
+# Prefix for systemd unit file names (e.g. ct_myjob.service)
+cron2systemd_prefix: "ct_"
+
 # List of cron jobs to manage - define per project in group_vars/cron.yaml
 cron2systemd_jobs: []

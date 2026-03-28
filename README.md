@@ -39,13 +39,14 @@ cron2systemd_jobs:
 | Variable | Default | Description |
 |---|---|---|
 | `cron2systemd_log_dir` | `/opt/log` | Log directory to ensure exists on target |
+| `cron2systemd_prefix` | `ct_` | Prefix for systemd unit file names (e.g. `ct_myjob.service`) |
 | `cron2systemd_jobs` | `[]` | List of job definitions (see schema below) |
 
 ## Job Schema
 
 | Field | Required | Default | Description |
 |---|---|---|---|
-| `name` | yes | - | Systemd unit name (becomes `name.service` + `name.timer`) |
+| `name` | yes | - | Systemd unit name (becomes `<prefix>name.service` + `<prefix>name.timer`) |
 | `description` | yes | - | Human-readable description for the unit `Description=` |
 | `user` | yes | - | User to run the service as |
 | `command` | yes | - | Shell command to execute (supports redirects, subshells) |
