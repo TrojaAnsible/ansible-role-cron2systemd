@@ -1,0 +1,14 @@
+# Managed by Ansible - role cron2systemd
+[Unit]
+Description={{ job.description }}
+After=network.target
+
+[Service]
+Type=oneshot
+User={{ job.user }}
+{% if job.working_directory is defined and job.working_directory %}
+WorkingDirectory={{ job.working_directory }}
+{% endif %}
+ExecStart=/bin/sh -c "{{ job.command }}"
+StandardOutput=journal
+StandardError=journal

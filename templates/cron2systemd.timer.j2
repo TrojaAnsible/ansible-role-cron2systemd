@@ -1,0 +1,10 @@
+# Managed by Ansible - role cron2systemd
+[Unit]
+Description=Timer for {{ job.description }}
+
+[Timer]
+OnCalendar={{ job.on_calendar }}
+Persistent=true
+
+[Install]
+WantedBy=timers.target
