@@ -9,6 +9,6 @@ User={{ job.user }}
 {% if job.working_directory is defined and job.working_directory %}
 WorkingDirectory={{ job.working_directory }}
 {% endif %}
-ExecStart=/bin/sh -c "{{ job.command }}"
+ExecStart=/bin/sh -c "{{ job.command | replace('%', '%%') }}"
 StandardOutput=journal
 StandardError=journal
